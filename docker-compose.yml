@@ -1,0 +1,65 @@
+version: "3.9"
+services:
+  discovery-server:
+    build: ./discovery-server
+    container_name: discovery-server
+    environment:
+      SERVER_PORT: 8761
+      EUREKA_HOSTNAME: discovery-server
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      APP_JWT_SECRET: U21hcnRUYXNrTWFuYWdlckpXVFNlY3JldEtleUZvckRlbW9Qcm9qZWN0MTIzNDU2Nzg5MA==
+      APP_INTERNAL_API_KEY: task-manager-internal-key
+    ports: ["8761:8761"]
+
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    environment:
+      SERVER_PORT: 8081
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      APP_JWT_SECRET: U21hcnRUYXNrTWFuYWdlckpXVFNlY3JldEtleUZvckRlbW9Qcm9qZWN0MTIzNDU2Nzg5MA==
+      APP_INTERNAL_API_KEY: task-manager-internal-key
+    depends_on: [discovery-server]
+    ports: ["8081:8081"]
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    environment:
+      SERVER_PORT: 8083
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      APP_JWT_SECRET: U21hcnRUYXNrTWFuYWdlckpXVFNlY3JldEtleUZvckRlbW9Qcm9qZWN0MTIzNDU2Nzg5MA==
+      APP_INTERNAL_API_KEY: task-manager-internal-key
+    depends_on: [discovery-server]
+    ports: ["8083:8083"]
+
+  task-service:
+    build: ./task-service
+    container_name: task-service
+    environment:
+      SERVER_PORT: 8082
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      APP_JWT_SECRET: U21hcnRUYXNrTWFuYWdlckpXVFNlY3JldEtleUZvckRlbW9Qcm9qZWN0MTIzNDU2Nzg5MA==
+      APP_INTERNAL_API_KEY: task-manager-internal-key
+    depends_on: [discovery-server, user-service, notification-service]
+    ports: ["8082:8082"]
+
+  frontend-service:
+    build: ./frontend-service
+    container_name: frontend-service
+    environment:
+      SERVER_PORT: 3000
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+    depends_on: [discovery-server]
+    ports: ["3000:3000"]
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    environment:
+      SERVER_PORT: 8080
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-server:8761/eureka/
+      APP_JWT_SECRET: U21hcnRUYXNrTWFuYWdlckpXVFNlY3JldEtleUZvckRlbW9Qcm9qZWN0MTIzNDU2Nzg5MA==
+      APP_INTERNAL_API_KEY: task-manager-internal-key
+    depends_on: [discovery-server, user-service, task-service, notification-service, frontend-service]
+    ports: ["8080:8080"]

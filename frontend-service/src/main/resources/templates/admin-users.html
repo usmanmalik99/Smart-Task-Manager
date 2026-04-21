@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin users · Smart Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <script defer src="/js/common.js"></script>
+    <script defer src="/js/admin-users.js"></script>
+</head>
+<body>
+<header class="site-header app-header">
+    <div class="container header-row">
+        <a href="/dashboard" class="brand">Smart Task Manager</a>
+        <nav class="nav-links app-nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/tasks">Tasks</a>
+                        <a href="/profile">Profile</a>
+            <a href="/admin/users" data-admin-link class="hidden">Admin</a>
+            <button id="logout-button" class="button button-small button-secondary" type="button">Logout</button>
+        </nav>
+    </div>
+</header>
+<main class="app-main">
+    <div class="container section-stack">
+        <section class="page-hero card">
+            <div>
+                <span class="eyebrow">Admin area</span>
+                <h1>User management</h1>
+                <p class="muted">Admins can review users, create new ones, update roles, and remove accounts when needed.</p>
+            </div>
+        </section>
+        <section class="content-grid tasks-layout">
+            <article class="card">
+                <div class="card-header-row"><div><h2 id="user-form-title">Create user</h2><p class="muted">Admins can create standard or admin users.</p></div></div>
+                <form id="admin-user-form" class="form-grid two-column compact-form">
+                    <input type="hidden" id="userId">
+                    <div class="form-field"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" required></div>
+                    <div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+                    <div class="form-field" id="password-wrap"><label for="password">Temporary password</label><input id="password" name="password" type="password" placeholder="Set an initial password"></div>
+                    <div class="form-field"><label for="role">Role</label><select id="role" name="role"><option value="USER">User</option><option value="ADMIN">Admin</option></select></div>
+                    <div class="form-field"><label for="verified">Verified</label><select id="verified" name="verified"><option value="true">Verified</option><option value="false">Not verified</option></select></div>
+                    <button class="button button-primary" type="submit">Save user</button>
+                    <button id="user-form-reset" class="button button-secondary" type="button">Clear</button>
+                </form>
+                <div id="admin-user-message"></div>
+            </article>
+            <article class="card">
+                <div class="card-header-row"><div><h2>All users</h2><p class="muted">Review and manage registered accounts.</p></div></div>
+                <div class="toolbar-grid"><input id="user-search" type="search" placeholder="Search users..."></div>
+                <div id="admin-users-table" class="table-wrap"></div>
+            </article>
+        </section>
+        </div>
+</main>
+
+</body>
+</html>

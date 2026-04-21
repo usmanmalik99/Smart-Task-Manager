@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard · Smart Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <script defer src="/js/common.js"></script>
+    <script defer src="/js/dashboard.js"></script>
+</head>
+<body class="dashboard-page-body dashboard-replica-body">
+<main class="replica-dashboard-wrap">
+    <section class="replica-dashboard-shell">
+        <aside class="replica-sidebar dashboard-sidebar-upgraded">
+            <div class="replica-brand dashboard-brand-upgraded">
+                <div class="replica-brand-mark dashboard-brand-mark-upgraded">
+                    <span class="brand-ring"></span>
+                    <span class="brand-dot"></span>
+                </div>
+                <div>
+                    <div class="replica-brand-name">Smart Task Manager</div>
+                    <div class="replica-brand-sub">Focused workspace</div>
+                </div>
+            </div>
+            <div class="replica-side-section">Menu</div>
+            <nav class="replica-nav dashboard-nav-upgraded">
+                <a class="active" href="/dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+                <a class="" href="/tasks"><span class="nav-icon">☰</span><span>Tasks</span></a>
+                <a class="" href="/calendar"><span class="nav-icon">◫</span><span>Calendar</span></a>
+                <a class="" href="/analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
+                <a class="" href="/team"><span class="nav-icon">◌</span><span>Team</span></a>
+            </nav>
+            <div class="replica-side-section dashboard-general-section">General</div>
+            <nav class="replica-nav dashboard-nav-upgraded dashboard-nav-secondary">
+                <a class="" href="/profile"><span class="nav-icon">⚙</span><span>Settings</span></a>
+                                <a id="sidebar-logout-button" href="#"><span class="nav-icon">↩</span><span>Logout</span></a>
+            </nav>
+            <div class="replica-download-card dashboard-download-card-upgraded">
+                <div class="replica-download-title">Workspace rhythm</div>
+                <p>Create projects, assign tasks, and review progress from one clean dashboard layout.</p>
+                <button type="button">All tools in one place</button>
+            </div>
+        </aside>
+        <section class="replica-main">
+            <header class="replica-topbar">
+                <div class="replica-searchbar">
+                    <span>⌕</span>
+                    <input id="dashboard-search" type="text" placeholder="Search task">
+                    <small>⌘ F</small>
+                </div>
+                <div class="replica-top-actions">
+                    <a href="/notifications" class="replica-icon-btn notification-link" data-notification-link title="Notifications">🔔<span class="notification-badge hidden" data-notification-badge>0</span></a>
+                    <a href="/profile" class="replica-profile-chip replica-profile-link">
+                        <div class="profile-avatar">U</div>
+                        <div>
+                            <div id="top-profile-name" class="replica-profile-name">User</div>
+                            <div class="replica-profile-role">Workspace member</div>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <section class="replica-headline dashboard-headline-upgraded">
+                <div>
+                    <div id="today-day-name" class="replica-overline">Monday</div>
+                    <h1 id="welcome-title">Dashboard</h1>
+                    <p>Plan, prioritize, and accomplish your tasks with ease.</p>
+                </div>
+                <div class="replica-head-actions dashboard-head-actions-upgraded">
+                    <a id="dashboard-create-project-cta" href="/tasks?focusProject=1" class="replica-green-btn dashboard-primary-action">Add Project</a>
+                </div>
+            </section>
+
+            <section id="dashboard-stats" class="replica-stats dashboard-stats-upgraded"></section>
+
+            <section class="replica-content-grid dashboard-upgraded-grid">
+                <div id="dashboard-productivity-chart"></div>
+                <div id="dashboard-reminders-card"></div>
+
+                <section class="replica-card replica-project-card dashboard-projects-card">
+                    <div class="replica-card-header">
+                        <div>
+                            <h3>Project</h3>
+                            <p>Select a workspace to continue on the Tasks page.</p>
+                        </div>
+                        <a href="/tasks?focusProject=1" class="replica-mini-pill replica-mini-pill-link">+ New</a>
+                    </div>
+                    <div id="project-overview-list" class="replica-list compact"></div>
+                </section>
+
+                <section class="replica-card dashboard-team-card">
+                    <div class="replica-card-header dashboard-team-card-header">
+                        <div>
+                            <h3>Team Collaboration</h3>
+                            <p id="dashboard-team-project-copy">Members attached to the selected project.</p>
+                        </div>
+                        <div class="dashboard-team-header-actions">
+                            <span id="dashboard-team-project-indicator" class="replica-mini-pill dashboard-project-indicator">No project</span>
+                            <a href="/team" class="replica-mini-pill replica-mini-pill-link">Open team</a>
+                        </div>
+                    </div>
+                    <form id="dashboard-member-form" class="dashboard-member-form">
+                        <input id="dashboardMemberEmail" name="emailOrUsername" type="text" placeholder="Add member by email or username">
+                        <select id="dashboardMemberRole" name="role">
+                            <option value="EDITOR">Editor</option>
+                            <option value="VIEWER">Viewer</option>
+                            <option value="OWNER">Owner</option>
+                        </select>
+                        <button type="submit" class="replica-green-btn dashboard-member-submit">Add member</button>
+                    </form>
+                    <div id="dashboard-member-form-message"></div>
+                    <div id="dashboard-team-list" class="dashboard-team-list"></div>
+                </section>
+
+                <section class="replica-card replica-progress-card dashboard-progress-card-upgraded">
+                    <div class="replica-card-header">
+                        <div>
+                            <h3>Project Progress</h3>
+                            <p>Live status split from your current task data.</p>
+                        </div>
+                    </div>
+                    <div class="replica-progress-wrap">
+                        <div class="replica-progress-arc"><span id="progress-percent">0%</span></div>
+                        <div id="project-progress-meta" class="replica-progress-summary">No tasks yet. Progress starts when you create work.</div>
+                        <div class="replica-progress-legend">
+                            <span><i class="done"></i>Completed</span>
+                            <span><i class="run"></i>In Progress</span>
+                            <span><i class="pend"></i>Pending</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="replica-card dashboard-time-card">
+                    <div class="replica-card-header">
+                        <div>
+                            <h3>Time Tracker</h3>
+                            <p>Live local workspace time.</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-clock-wrap dashboard-clock-wrap-upgraded">
+                        <div id="dashboard-live-time" class="dashboard-live-time">--:--:--</div>
+                        <div id="dashboard-live-date" class="dashboard-live-date">Loading date…</div>
+                        <div id="dashboard-session-time" class="dashboard-session-time">Session: 00:00:00</div>
+                        <div class="dashboard-clock-note">Use Tasks to create projects and assign work in one place.</div>
+                        <div class="dashboard-clock-actions">
+                            <a href="/tasks?focusProject=1" class="replica-green-btn dashboard-clock-btn">Open Tasks page</a>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </section>
+</main>
+</body>
+</html>

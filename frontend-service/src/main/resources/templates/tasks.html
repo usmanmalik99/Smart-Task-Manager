@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects & Tasks · Smart Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <script defer src="/js/common.js"></script>
+    <script defer src="/js/tasks.js"></script>
+<style id="tasks-page-force-layout">
+.project-workspace-grid{grid-template-columns:minmax(0,1.25fr) minmax(320px,.9fr) minmax(320px,.9fr)!important;grid-template-areas:"projectSummary projectCreate projectList" "taskTable members taskCreate"!important;grid-auto-rows:minmax(300px,auto)!important;gap:16px!important;align-items:stretch!important}
+.project-summary-span{grid-area:projectSummary!important}.project-task-span{grid-area:taskTable!important}.project-workspace-grid>section:nth-of-type(2){grid-area:projectCreate!important}.project-workspace-grid>section:nth-of-type(3){grid-area:projectList!important}.project-workspace-grid>section:nth-of-type(4){grid-area:members!important}.project-workspace-grid>section:nth-of-type(6){grid-area:taskCreate!important}
+.project-workspace-grid .replica-card{display:flex!important;flex-direction:column!important;min-height:300px!important;height:auto!important;overflow:hidden!important;padding:18px!important;border-radius:24px!important}
+#project-list.replica-list,#project-members.replica-list,.project-task-span .table-wrap{flex:1 1 auto;min-height:0;overflow:auto!important}
+#project-list.replica-list{max-height:380px!important;padding-right:4px}.project-task-span .table-wrap{max-height:420px!important}.project-task-span{min-height:360px!important}
+.table-wrap{border:1px solid #eceee8;border-radius:20px;background:#fbfcfb;padding:8px}
+.compact-form-grid{gap:12px!important}.compact-form-grid .form-field input,.compact-form-grid .form-field textarea,.compact-form-grid .form-field select,#project-form input,#project-form textarea{width:100%;min-height:48px!important;padding:12px 14px!important;border-radius:16px!important;background:#fbfcfb!important;border:1px solid #e5ddd7!important;font-size:.96rem!important;box-sizing:border-box}
+.compact-form-grid .form-field textarea,#project-form textarea{min-height:100px!important;resize:vertical}.replica-green-btn,#task-form-reset{min-height:46px!important;padding:0 18px!important;border-radius:999px!important;font-weight:800!important}.replica-form-grid .form-actions{display:flex;gap:10px;flex-wrap:wrap}
+#task-form-reset{background:linear-gradient(135deg,#e9f7ef,#d8f0e1)!important;color:#155b35!important;border:1px solid #cbe6d5!important;box-shadow:0 8px 18px rgba(20,55,38,.07)!important}
+.toolbar-grid.modern-toolbar{grid-template-columns:minmax(0,1fr) 140px;gap:10px}
+.form-select-hint{font-size:.82rem;color:#7a857f;margin-top:6px}
+.task-form-project-banner,.member-form-project-banner{padding:12px 14px;border-radius:16px;background:#f4faf6;border:1px solid #dcefe2;color:#1b5f3b;font-weight:700}
+.project-select-card{display:grid!important;gap:10px!important;padding:16px!important;border-radius:20px!important;align-content:start!important}.project-card-meta-row{display:flex!important;gap:8px!important;flex-wrap:wrap}.project-card-meta-row span{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border-radius:999px;background:#f3f6f3;color:#42524a;font-size:.84rem;font-weight:700}
+.team-member-card{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}.team-member-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.team-member-meta span{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border-radius:999px;background:#eef6f0;color:#1d5b38;font-size:.82rem;font-weight:800}
+.modern-project-table{width:100%;border-collapse:separate;border-spacing:0 10px}.modern-project-table thead th{padding:0 10px 8px 10px}.modern-project-table tbody td{padding:14px 10px!important;vertical-align:top}.modern-project-table tbody td:last-child{min-width:180px}
+.action-stack{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:120px}.task-action-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid transparent;font-weight:800;font-size:.88rem;cursor:pointer;transition:.18s ease;text-decoration:none}.task-action-btn.edit{background:#f2ecff;color:#6b46d9;border-color:#e2d5ff}.task-action-btn.complete{background:linear-gradient(135deg,#8d63ff,#b28cff);color:#fff;box-shadow:0 10px 18px rgba(111,76,221,.16)}.task-action-btn.delete{background:#f6f6f6;color:#1f2328;border-color:#ececec}.task-action-btn:hover{transform:translateY(-1px)}
+.replica-readonly-input{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:16px;border:1px solid #e5ddd7;background:#f7f8f7;color:#5d6b63;font-weight:600}
+@media (max-width:1365px){.project-workspace-grid{grid-template-columns:1fr 1fr!important;grid-template-areas:"projectSummary projectCreate" "projectList members" "taskTable taskCreate"!important}#project-list.replica-list,.project-task-span .table-wrap{max-height:360px!important}}
+@media (max-width:980px){.project-workspace-grid{grid-template-columns:1fr!important;grid-template-areas:none!important}.project-workspace-grid>section{grid-area:auto!important}.toolbar-grid.modern-toolbar,.replica-form-grid{grid-template-columns:1fr!important}.modern-project-table tbody td:last-child{min-width:140px}}
+</style></head>
+<body class="dashboard-page-body dashboard-replica-body app-shell-page">
+<main class="replica-dashboard-wrap">
+    <section class="replica-dashboard-shell">
+                <aside class="replica-sidebar dashboard-sidebar-upgraded">
+            <div class="replica-brand dashboard-brand-upgraded">
+                <div class="replica-brand-mark dashboard-brand-mark-upgraded">
+                    <span class="brand-ring"></span>
+                    <span class="brand-dot"></span>
+                </div>
+                <div>
+                    <div class="replica-brand-name">Smart Task Manager</div>
+                    <div class="replica-brand-sub">Focused workspace</div>
+                </div>
+            </div>
+            <div class="replica-side-section">Menu</div>
+            <nav class="replica-nav dashboard-nav-upgraded">
+                <a class="" href="/dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+                <a class="active" href="/tasks"><span class="nav-icon">☰</span><span>Tasks</span></a>
+                <a class="" href="/calendar"><span class="nav-icon">◫</span><span>Calendar</span></a>
+                <a class="" href="/analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
+                <a class="" href="/team"><span class="nav-icon">◌</span><span>Team</span></a>
+            </nav>
+            <div class="replica-side-section dashboard-general-section">General</div>
+            <nav class="replica-nav dashboard-nav-upgraded dashboard-nav-secondary">
+                <a class="" href="/profile"><span class="nav-icon">⚙</span><span>Settings</span></a>
+                                <a id="sidebar-logout-button" href="#"><span class="nav-icon">↩</span><span>Logout</span></a>
+            </nav>
+            <div class="replica-download-card dashboard-download-card-upgraded">
+                <div class="replica-download-title">Workspace rhythm</div>
+                <p>Move between dashboard, calendar, analytics, team, and tasks without broken links.</p>
+                <button type="button">All tools in one place</button>
+            </div>
+        </aside>
+        <section class="replica-main">
+            <header class="replica-topbar">
+                <div><div class="replica-overline">Execution</div><h2 class="replica-page-title">Projects & Tasks</h2></div>
+                <div class="replica-top-actions">
+                    <a href="/notifications" class="replica-icon-btn notification-link" data-notification-link title="Notifications">🔔<span class="notification-badge hidden" data-notification-badge>0</span></a>
+                    <a href="/profile" class="replica-profile-chip replica-profile-link"><div class="profile-avatar">U</div><div><div id="top-profile-name" class="replica-profile-name">User</div><div class="replica-profile-role">Workspace member</div></div></a>
+                </div>
+            </header>
+            <section class="replica-headline replica-headline-tight">
+                <div>
+                    <div class="replica-overline">Project based structure</div>
+                    <h1>Build projects first, then tasks</h1>
+                    <p>Tasks live inside projects, can be assigned to project members, and respect owner, editor, and viewer roles.</p>
+                </div>
+            </section>
+            <section id="project-stats" class="replica-stats"></section>
+            <section class="replica-content-grid project-workspace-grid">
+                <section class="replica-card project-summary-span">
+                    <div class="replica-card-header"><div><h3>Current Project</h3><p>Keep the selected workspace clear while you add members and tasks.</p></div></div>
+                    <div id="current-project-summary"></div>
+                </section>
+                <section class="replica-card">
+                    <div class="replica-card-header"><div><h3>Create Project</h3><p>Start the workflow the right way.</p></div></div>
+                    <form id="project-form" class="replica-form-grid">
+                        <div class="form-field"><label for="projectName">Project name</label><input id="projectName" name="name" type="text" required></div>
+                        <div class="form-field full-width"><label for="projectDescription">Description</label><textarea id="projectDescription" name="description" rows="2"></textarea></div>
+                        <div class="form-actions full-width"><button class="replica-green-btn" type="submit">Create project</button></div>
+                    </form>
+                    <div id="project-form-message"></div>
+                </section>
+                <section class="replica-card">
+                    <div class="replica-card-header"><div><h3>Projects</h3><p>Select a project to manage members and tasks.</p></div></div>
+                    <div id="project-list" class="replica-list polished-project-list"></div>
+                </section>
+                <section class="replica-card">
+                    <div class="replica-card-header"><div><h3>Project Team</h3><p>Add existing users and set roles.</p></div><span id="project-role-chip" class="replica-mini-pill">Select project</span></div>
+                    <form id="member-form" class="replica-form-grid compact-hidden compact-form-grid">
+                        <div class="form-field full-width"><label for="memberProjectId">Project</label><select id="memberProjectId" name="projectId"></select><div class="form-select-hint">Choose the project first, then add the member to that project.</div></div>
+                        <div class="form-field"><label for="memberQuery">Existing user email, username, or full name</label><input id="memberQuery" name="emailOrUsername" type="text" placeholder="user@example.com"></div>
+                        <div class="form-field"><label for="memberRole">Role</label><select id="memberRole" name="role"><option value="OWNER">Owner</option><option value="EDITOR" selected>Editor</option><option value="VIEWER">Viewer</option></select></div>
+                        <div class="form-actions full-width"><button class="replica-green-btn" type="submit">Add member</button></div>
+                    </form>
+                    <div id="member-form-message"></div>
+                    <div class="inline-helper-text">Use a registered account only. For this demo, users must sign up first before being added to a project.</div>
+                    <div id="project-members" class="replica-list polished-member-list"></div>
+                </section>
+                <section class="replica-card project-task-span">
+                    <div class="replica-card-header"><div><h3>Project Tasks</h3><p>Pending, active, and completed work inside the selected project.</p></div></div>
+                    <div class="toolbar-grid modern-toolbar">
+                        <input id="task-search" type="search" placeholder="Search tasks...">
+                        <select id="task-status-filter"><option value="ALL">All statuses</option><option value="TODO">Pending</option><option value="IN_PROGRESS">In Progress</option><option value="COMPLETED">Completed</option></select>
+                    </div>
+                    <div id="project-task-table" class="table-wrap"></div>
+                </section>
+
+                <section class="replica-card">
+                    <div class="replica-card-header"><div><h3>Create Task in Project</h3><p>Tasks are always attached to the selected project.</p></div></div>
+                    <form id="task-form" class="replica-form-grid compact-hidden compact-form-grid">
+                        <input type="hidden" id="taskId">
+                        <div class="form-field full-width"><label for="taskProjectId">Project</label><select id="taskProjectId" name="projectId"></select><div class="form-select-hint">Pick the project first so the task goes to the correct workspace.</div></div>
+                        <div class="form-field full-width"><label for="taskTitle">Title</label><input id="taskTitle" name="title" type="text" required></div>
+                        <div class="form-field full-width"><label for="taskDescription">Description</label><textarea id="taskDescription" name="description" rows="2"></textarea></div>
+                        <div class="form-field"><label for="taskDueDate">Due date</label><input id="taskDueDate" name="dueDate" type="date"></div>
+                        <div class="form-field"><label for="taskPriority">Priority</label><select id="taskPriority" name="priority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option></select></div>
+                        <div class="form-field"><label for="taskStatus">Status</label><select id="taskStatus" name="status"><option value="TODO">Pending</option><option value="IN_PROGRESS">In Progress</option><option value="COMPLETED">Completed</option></select></div>
+                        <div class="form-field" id="task-assignee-wrap"></div>
+                        <div class="form-actions full-width"><button class="replica-green-btn" type="submit">Save task</button><button id="task-form-reset" type="button" class="replica-green-btn replica-green-btn-secondary" aria-label="Clear task form">Clear</button></div>
+                    </form>
+                    <div id="task-form-message"></div>
+                </section>
+            </section>
+        </section>
+    </section>
+</main>
+</body>
+</html>

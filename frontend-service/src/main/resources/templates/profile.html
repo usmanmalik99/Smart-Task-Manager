@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings · Smart Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <script defer src="/js/common.js"></script>
+    <script defer src="/js/profile.js"></script>
+</head>
+<body class="dashboard-page-body dashboard-replica-body app-shell-page">
+<main class="replica-dashboard-wrap">
+    <section class="replica-dashboard-shell">
+                <aside class="replica-sidebar dashboard-sidebar-upgraded">
+            <div class="replica-brand dashboard-brand-upgraded">
+                <div class="replica-brand-mark dashboard-brand-mark-upgraded">
+                    <span class="brand-ring"></span>
+                    <span class="brand-dot"></span>
+                </div>
+                <div>
+                    <div class="replica-brand-name">Smart Task Manager</div>
+                    <div class="replica-brand-sub">Focused workspace</div>
+                </div>
+            </div>
+            <div class="replica-side-section">Menu</div>
+            <nav class="replica-nav dashboard-nav-upgraded">
+                <a class="" href="/dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+                <a class="" href="/tasks"><span class="nav-icon">☰</span><span>Tasks</span></a>
+                <a class="" href="/calendar"><span class="nav-icon">◫</span><span>Calendar</span></a>
+                <a class="" href="/analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
+                <a class="" href="/team"><span class="nav-icon">◌</span><span>Team</span></a>
+            </nav>
+            <div class="replica-side-section dashboard-general-section">General</div>
+            <nav class="replica-nav dashboard-nav-upgraded dashboard-nav-secondary">
+                <a class="active" href="/profile"><span class="nav-icon">⚙</span><span>Settings</span></a>
+                                <a id="sidebar-logout-button" href="#"><span class="nav-icon">↩</span><span>Logout</span></a>
+            </nav>
+            <div class="replica-download-card dashboard-download-card-upgraded">
+                <div class="replica-download-title">Workspace rhythm</div>
+                <p>Move between dashboard, calendar, analytics, team, and tasks without broken links.</p>
+                <button type="button">All tools in one place</button>
+            </div>
+        </aside>
+        <section class="replica-main">
+            <header class="replica-topbar">
+                <div><div class="replica-overline">Account</div><h2 class="replica-page-title">Settings</h2></div>
+                <div class="replica-top-actions">
+                    <a href="/notifications" class="replica-icon-btn notification-link" data-notification-link title="Notifications">🔔<span class="notification-badge hidden" data-notification-badge>0</span></a>
+                    <a href="/profile" class="replica-profile-chip replica-profile-link"><div class="profile-avatar">U</div><div><div id="top-profile-name" class="replica-profile-name">User</div><div class="replica-profile-role">Workspace member</div></div></a>
+                </div>
+            </header>
+            <section class="replica-headline replica-headline-tight settings-headline"><div><div class="replica-overline">Workspace settings</div><h1>Manage your account</h1><p>Update your profile and password in a cleaner settings layout that matches the rest of the workspace.</p></div></section>
+            <section class="replica-stats" id="profile-stats"></section>
+            <section class="replica-content-grid profile-grid">
+                <section class="replica-card">
+                    <div class="replica-card-header"><div><h3>Profile Details</h3><p>Basic user information.</p></div></div>
+                    <form id="profile-form" class="replica-form-grid">
+                        <div class="form-field"><label for="fullName">Name</label><input id="fullName" name="fullName" type="text" required></div>
+                        <div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" disabled></div>
+                        <div class="form-field"><label for="role">Role</label><input id="role" name="role" type="text" disabled></div>
+                        <div class="form-field"><label for="verified">Verified</label><input id="verified" name="verified" type="text" disabled></div>
+                        <div class="form-actions full-width"><button class="replica-green-btn" type="submit">Edit profile</button></div>
+                    </form>
+                    <div id="profile-message"></div>
+                </section>
+                <section class="replica-card">
+                    <div class="replica-card-header"><div><h3>Password</h3><p>Update your password securely.</p></div></div>
+                    <form id="password-form" class="replica-form-grid">
+                        <div class="form-field full-width"><label for="currentPassword">Current password</label><input id="currentPassword" name="currentPassword" type="password" required></div>
+                        <div class="form-field"><label for="newPassword">New password</label><input id="newPassword" name="newPassword" type="password" required></div>
+                        <div class="form-field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" required></div>
+                        <div class="form-actions full-width"><button class="replica-green-btn" type="submit">Change password</button></div>
+                    </form>
+                    <div id="password-message"></div>
+                </section>
+            </section>
+        </section>
+    </section>
+</main>
+</body>
+</html>

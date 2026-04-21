@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team · Smart Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <script defer src="/js/common.js"></script>
+    <script defer src="/js/team.js"></script>
+</head>
+<body class="dashboard-page-body dashboard-replica-body app-shell-page">
+<main class="replica-dashboard-wrap">
+    <section class="replica-dashboard-shell">
+                <aside class="replica-sidebar dashboard-sidebar-upgraded">
+            <div class="replica-brand dashboard-brand-upgraded">
+                <div class="replica-brand-mark dashboard-brand-mark-upgraded">
+                    <span class="brand-ring"></span>
+                    <span class="brand-dot"></span>
+                </div>
+                <div>
+                    <div class="replica-brand-name">Smart Task Manager</div>
+                    <div class="replica-brand-sub">Focused workspace</div>
+                </div>
+            </div>
+            <div class="replica-side-section">Menu</div>
+            <nav class="replica-nav dashboard-nav-upgraded">
+                <a class="" href="/dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+                <a class="" href="/tasks"><span class="nav-icon">☰</span><span>Tasks</span></a>
+                <a class="" href="/calendar"><span class="nav-icon">◫</span><span>Calendar</span></a>
+                <a class="" href="/analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
+                <a class="active" href="/team"><span class="nav-icon">◌</span><span>Team</span></a>
+            </nav>
+            <div class="replica-side-section dashboard-general-section">General</div>
+            <nav class="replica-nav dashboard-nav-upgraded dashboard-nav-secondary">
+                <a class="" href="/profile"><span class="nav-icon">⚙</span><span>Settings</span></a>
+                                <a id="sidebar-logout-button" href="#"><span class="nav-icon">↩</span><span>Logout</span></a>
+            </nav>
+            <div class="replica-download-card dashboard-download-card-upgraded">
+                <div class="replica-download-title">Workspace rhythm</div>
+                <p>Move between dashboard, calendar, analytics, team, and tasks without broken links.</p>
+                <button type="button">All tools in one place</button>
+            </div>
+        </aside>
+        <section class="replica-main">
+            
+<header class="replica-topbar">
+    <div>
+        <div class="replica-overline">Workspace</div>
+        <h2 class="replica-page-title">Team</h2>
+    </div>
+    <div class="replica-top-actions">
+        <a href="/notifications" class="replica-icon-btn notification-link" data-notification-link title="Notifications">🔔<span class="notification-badge hidden" data-notification-badge>0</span></a>
+        <a href="/profile" class="replica-profile-chip replica-profile-link"><div class="profile-avatar">U</div><div><div id="top-profile-name" class="replica-profile-name">User</div><div class="replica-profile-role">Workspace member</div></div></a>
+    </div>
+</header>
+<section class="replica-headline replica-headline-tight">
+    <div>
+        <div class="replica-overline">People</div>
+        <h1>Team Overview</h1>
+        <p>See members and how work is distributed across the workspace.</p>
+    </div>
+</section>
+<section id="team-stats" class="replica-stats"></section>
+<section class="replica-content-grid team-grid">
+    <section class="replica-card team-members-card">
+        <div class="replica-card-header"><div><h3>Members</h3><p>Workspace users.</p></div></div>
+        <div id="team-members" class="team-member-list"></div>
+    </section>
+    <section class="replica-card">
+        <div class="replica-card-header"><div><h3>Workload</h3><p>Tasks assigned per member.</p></div></div>
+        <div id="team-workload" class="analytics-bars"></div>
+    </section>
+    <section class="replica-card">
+        <div class="replica-card-header"><div><h3>Recently Assigned</h3><p>Latest task ownership.</p></div></div>
+        <div id="team-recent-tasks" class="replica-list"></div>
+    </section>
+    <section class="replica-card">
+        <div class="replica-card-header"><div><h3>Need attention</h3><p>Open work that is still pending.</p></div></div>
+        <div id="team-open-work" class="replica-list"></div>
+    </section>
+</section>
+
+        </section>
+    </section>
+</main>
+</body>
+</html>
