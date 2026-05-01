@@ -13,8 +13,8 @@ This project is designed to demonstrate understanding of microservices architect
 - **notification-service** - secured notification inbox with read/unread support
 
 ## Default admin
-- Email: `admin@taskmanager.com`
-- Password: `Admin@123`
+- Email: `*******@taskmanager.com`
+- Password: `**********`
 
 ## Local URLs
 - Frontend UI through gateway: `http://localhost:8080`
@@ -56,7 +56,7 @@ Log in with the seeded admin account and open **Admin** from the navbar to manag
 ```bash
 curl -X POST http://localhost:8080/api/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"fullName":"Muhammad Usman","email":"usman@example.com","password":"Usman@123","confirmPassword":"Usman@123"}'
+  -d '{"fullName":"Demo User","email":"demo@example.com","password":"Demo@123","confirmPassword":"Demo@123"}'
 ```
 
 ### Verify email
